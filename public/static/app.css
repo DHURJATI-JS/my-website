@@ -602,8 +602,11 @@ main { position: relative; outline: none; }
   align-items: flex-start; gap: 1rem; padding: 1.3rem 1.5rem; border-bottom: 1px solid var(--line);
   background: linear-gradient(135deg, rgba(124, 58, 237, .16), rgba(37, 99, 235, .1) 55%, transparent);
 }
-.m-head { min-width: 0; }
-.glass-modal .modal-title { display: flex; align-items: center; gap: .55rem; margin: 0; font-size: clamp(1.3rem, 2.6vw, 1.8rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+/* MDB 9 headers no longer space their children apart, so the title block takes the free room
+   and the close button is pinned to the right edge; long names wrap instead of running under it. */
+.glass-modal .modal-header > :first-child { flex: 1 1 auto; min-width: 0; }
+.glass-modal .modal-header > .x-btn { margin-inline-start: auto; }
+.glass-modal .modal-title { display: flex; align-items: center; gap: .55rem; margin: 0; font-size: clamp(1.3rem, 2.6vw, 1.8rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; overflow-wrap: anywhere; }
 .m-repo { display: inline-flex; align-items: center; gap: .35rem; margin-top: .4rem; font-family: var(--mono); font-size: .82rem; color: var(--tx-3); text-decoration: none; overflow-wrap: anywhere; }
 a.m-repo:hover { color: var(--accent); }
 .x-btn {
@@ -972,7 +975,7 @@ textarea.field { min-height: 120px; resize: vertical; }
 }
 .pcard-banner img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease), filter .5s; }
 .pcard:hover .pcard-banner img { transform: scale(1.045); }
-.m-banner { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 16px; margin-bottom: 1rem; border: 1px solid var(--line); }
+.m-banner { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 16px; margin-bottom: 1rem; border: 1px solid var(--line); }
 .tr-chip { display: inline-flex; align-items: center; gap: .3rem; padding: .25rem .6rem; border-radius: 999px; font-size: .74rem; font-weight: 650; color: var(--tx-2); background: var(--glass); border: 1px dashed var(--line-2); }
 .tr-chip .ic { width: 14px; height: 14px; }
 
