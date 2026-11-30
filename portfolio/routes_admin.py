@@ -4,13 +4,13 @@ from __future__ import annotations
 import json
 from concurrent.futures import ThreadPoolExecutor
 from typing import Annotated, Literal
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, urlsplit
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from pydantic import BaseModel, Field
 
-from . import ai, backup, categories, jobs, lockout, occasions, ratelimit as rl, research, security, views
+from . import ai, backup, categories, jobs, livelinks, lockout, occasions, ratelimit as rl, research, security, views
 from .config import settings
 from .github import GitHubError, safe_url
 from .ratelimit import limiter
@@ -227,6 +227,11 @@ class ReadmeFeaturedBody(BaseModel):
     name: str = Field("", max_length=120)  # "" = no featured project on the GitHub README
 
 
+class LivePreviewBody(NameBody):
+    url: str = Field("", max_length=500)  # "" = use the repository's own link (if it has one)
+    enabled: bool = True
+
+
 ShortText = Annotated[str, Field(max_length=40)]
 
 
@@ -389,6 +394,39 @@ def api_visibility(request: Request, body: VisibilityBody, session: dict = Depen
 def api_settings(request: Request, body: SettingsBody, session: dict = Depends(require_csrf)):
     store.mutate(lambda doc: doc["settings"].update(include_forks=body.include_forks))
     return views.admin_state()
+
+
+@router.post("/api/live-preview")
+@limiter.limit(rl.ADMIN)
+def api_live_preview(request: Request, body: LivePreviewBody, session: dict = Depends(require_csrf)):
+    """Set a project's Live preview link (or "" to use the link found in its GitHub repository) and
+    switch its Live preview button on or off. Only http(s) links are accepted."""
+    raw = body.url.strip()
+    url = safe_url(raw)
+    if url and (not urlsplit(url).hostname or any(c.isspace() for c in url)):
+        url = ""
+    if raw and not url:
+        raise HTTPException(status_code=422, detail="Enter a full https:// link, for example https://my-app.example.com")
+
+    def apply(doc: dict) -> None:
+        _, entry = jobs.find_repo(doc, body.name)
+        name = entry["name"].lower()
+        prefs = doc["settings"]
+        links = {k: v for k, v in (prefs.get("live_links") or {}).items() if k != name}
+        if url and url != livelinks.auto_link(entry)[0]:
+            links[name] = url  # the same as the repository's own link is not stored twice
+        off = [n for n in prefs.get("live_off") or [] if str(n).lower() != name]
+        if not body.enabled:
+            off.append(entry["name"])
+        prefs["live_links"], prefs["live_off"] = links, off
+
+    try:
+        store.mutate(apply)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="Unknown repository") from exc
+    except StoreError as exc:
+        raise HTTPException(status_code=500, detail=f"Could not save the JSON: {exc}") from exc
+    return {"repo": views.admin_repo(body.name)}
 
 
 @router.post("/api/readme-featured")

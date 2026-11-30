@@ -2,7 +2,7 @@
    the README tab is fetched from /api/projects/<name> only when opened. #}
 {% set status_label = t('ai_summary') if r.status == 'ai' else (t('curated') if r.status == 'manual' else t('ai_pending')) %}
 {% set rx = research_by_name.get(r.name) if research_by_name is defined and research_by_name else none %}
-<template id="tpl-{{ r.slug }}" data-name="{{ r.name }}" data-title="{{ r.title }}" data-url="{{ r.html_url }}" data-home="{{ r.homepage }}">
+<template id="tpl-{{ r.slug }}" data-name="{{ r.name }}" data-title="{{ r.title }}" data-url="{{ r.html_url }}" data-home="{{ r.live_url }}">
   {% if r.banner %}<img class="m-banner" src="{{ r.banner }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="1280" height="640">{% endif %}
   <p class="m-summary">{{ r.summary or r.description or t('no_description') }}</p>
   <div class="m-chips">

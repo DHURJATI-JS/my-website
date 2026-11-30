@@ -131,7 +131,7 @@
         <div class="rcard-actions">
           <button type="button" class="btn-glow btn-sm" data-open="{{ x.name }}">{{ icon('layer-group') }}<span>{{ t('view_details') }}</span></button>
           {% if x.html_url %}<a class="btn-glass btn-sm" href="{{ x.html_url }}" target="_blank" rel="noopener">{{ icon('github') }}<span>{{ t('view_github') }}</span></a>{% endif %}
-          {% if x.homepage %}<a class="btn-glass btn-sm" href="{{ x.homepage }}" target="_blank" rel="noopener">{{ icon('external-link') }}<span>{{ t('live_demo') }}</span></a>{% endif %}
+          {% if x.live_url %}<a class="btn-glass btn-sm" href="{{ x.live_url }}" target="_blank" rel="noopener noreferrer">{{ icon('external-link') }}<span>{{ t('live_preview') }}</span></a>{% endif %}
         </div>
       </article>
       {% endfor %}
@@ -347,7 +347,7 @@
       <div class="modal-body" id="repoModalBody"></div>
       <div class="modal-footer">
         <a class="btn-glass btn-sm" id="repoModalIssues" href="{{ link('/issues') }}">{{ icon('bug') }}<span>{{ t('see_issues') }}</span></a>
-        <a class="btn-glass btn-sm" id="repoModalHome" href="#" target="_blank" rel="noopener" hidden>{{ icon('external-link') }}<span>{{ t('live_demo') }}</span></a>
+        <a class="btn-glass btn-sm" id="repoModalHome" href="#" target="_blank" rel="noopener noreferrer" hidden>{{ icon('external-link') }}<span>{{ t('live_preview') }}</span></a>
         <a class="btn-glow btn-sm" id="repoModalGithub" href="#" target="_blank" rel="noopener">{{ icon('github') }}<span>{{ t('view_github') }}</span></a>
       </div>
     </div>

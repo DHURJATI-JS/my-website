@@ -69,7 +69,10 @@ def empty_doc() -> dict[str, Any]:
         "profile": default_profile(),
         # readme_featured: the one project shown big at the top of the GitHub profile README
         # (None = never chosen in /admin, so the README keeps what it has; "" = none).
-        "settings": {"hidden": [], "featured": [], "include_forks": False, "readme_featured": None},
+        # live_links: Live preview links set by hand ({repo name: url}); live_off: projects whose Live
+        # preview button is switched off (see portfolio/livelinks.py).
+        "settings": {"hidden": [], "featured": [], "include_forks": False, "readme_featured": None,
+                     "live_links": {}, "live_off": []},
         # Research-grade projects: off until switched on in /admin (see portfolio/research.py).
         "research": {"enabled": False, "entries": []},
         "github": {

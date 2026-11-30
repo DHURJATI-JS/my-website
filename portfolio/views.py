@@ -6,7 +6,7 @@ from datetime import date
 from typing import Any
 from urllib.parse import quote
 
-from . import ai, categories, lockout, occasions, research, translate
+from . import ai, categories, livelinks, lockout, occasions, research, translate
 from .config import settings
 from .github import safe_url
 from .i18n import translator
@@ -192,6 +192,7 @@ def project_cards() -> list[dict[str, Any]]:
         title = analysis.get("title") or pretty_title(name)
         summary = analysis.get("summary") or entry.get("description") or ""
         confidence = analysis.get("confidence")
+        live = livelinks.resolve(doc, entry)
         card = {
             "key": key, "name": name, "slug": slug(name), "title": title,
             "description": entry.get("description", ""), "summary": summary,
@@ -205,6 +206,8 @@ def project_cards() -> list[dict[str, Any]]:
             "stars": entry.get("stars", 0), "forks": entry.get("forks", 0),
             "issue_count": open_issues.get(name.lower(), 0), "license": entry.get("license", ""),
             "topics": entry.get("topics") or [], "homepage": safe_url(entry.get("homepage")),
+            # the Live preview button: only when a link exists and is switched on in /admin
+            "live_url": live["url"] if live["enabled"] else "",
             "html_url": entry.get("html_url", ""), "created_at": entry.get("created_at") or "",
             "updated_at": entry.get("pushed_at") or entry.get("updated_at") or "",
             "featured": name.lower() in featured, "featured_rank": featured.index(name.lower()) if name.lower() in featured else 999,
@@ -268,7 +271,8 @@ def research_cards() -> list[dict[str, Any]]:
             items.append({
                 "id": entry["id"], "name": card["name"], "slug": card["slug"], "title": card["title"],
                 "topic": entry.get("topic", ""), "summary": card["summary"], "category": card["category"],
-                "html_url": card["html_url"], "homepage": card["homepage"], "tech": card["tech"],
+                "html_url": card["html_url"], "homepage": card["homepage"], "live_url": card["live_url"],
+                "tech": card["tech"],
                 "validators": validators, "usage": entry.get("usage", ""), "where": entry.get("where", ""),
                 "when": entry.get("when", ""),
             })
@@ -277,7 +281,7 @@ def research_cards() -> list[dict[str, Any]]:
 
 
 def public_research(item: dict[str, Any]) -> dict[str, Any]:
-    keys = ("name", "title", "topic", "summary", "category", "html_url", "homepage", "tech",
+    keys = ("name", "title", "topic", "summary", "category", "html_url", "homepage", "live_url", "tech",
             "validators", "usage", "where", "when")
     return {key: item[key] for key in keys}
 
@@ -285,7 +289,7 @@ def public_research(item: dict[str, Any]) -> dict[str, Any]:
 PUBLIC_FIELDS = ("name", "title", "description", "summary", "problem", "key_points", "reason", "audience",
                  "tech", "category", "status", "confidence", "language", "stars", "forks", "issue_count",
                  "license", "topics", "homepage", "html_url", "created_at", "updated_at", "featured", "archived",
-                 "banner", "translated")
+                 "banner", "translated", "live_url")
 
 
 def public_card(card: dict[str, Any]) -> dict[str, Any]:
@@ -402,7 +406,14 @@ def admin_repo_row(key: str, entry: dict[str, Any], doc: dict[str, Any]) -> dict
         "readme_changed": bool(current.get("readme_sha") and entry.get("readme_sha")
                                and current["readme_sha"] != entry["readme_sha"]),
         "html_url": entry.get("html_url", ""), "pushed_at": entry.get("pushed_at", ""),
+        **_admin_live(doc, entry),
     }
+
+
+def _admin_live(doc: dict[str, Any], entry: dict[str, Any]) -> dict[str, Any]:
+    live = livelinks.resolve(doc, entry)
+    return {"live_url": live["url"], "live_auto": live["auto"], "live_source": live["source"],
+            "live_manual": live["manual"], "live_enabled": live["enabled"]}
 
 
 def admin_repo(name: str) -> dict[str, Any] | None:

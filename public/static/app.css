@@ -446,6 +446,25 @@ main { position: relative; outline: none; }
 .pcard-cta { display: inline-flex; align-items: center; gap: .35rem; font-size: .86rem; font-weight: 700; color: var(--accent); }
 .pcard-cta .ic { transition: transform .35s var(--ease); }
 .pcard:hover .pcard-cta .ic { transform: translateX(5px); }
+/* status badge ("AI summary" / "Curated" / "Awaiting AI review") on the picture's corner: its width
+   never changes the tag row, so every card lines up the same */
+.pcard-status {
+  position: absolute; top: .75rem; right: .75rem; z-index: 4; pointer-events: none; color: var(--tx);
+  background: color-mix(in srgb, var(--bg) 74%, transparent); border-color: color-mix(in srgb, var(--tx) 16%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.3); backdrop-filter: blur(10px) saturate(1.3);
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .45);
+}
+/* the same height with or without a Live preview button, so the rows above line up across cards */
+.pcard-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; min-height: 2.1rem; }
+.pcard-live {
+  position: relative; z-index: 4; display: inline-flex; align-items: center; gap: .4rem; padding: .42rem .85rem;
+  border-radius: 999px; font-size: .8rem; font-weight: 750; line-height: 1; color: #fff; text-decoration: none;
+  background: var(--grad-btn); box-shadow: 0 8px 20px -10px rgba(76, 29, 149, .7);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.pcard-live:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 12px 26px -10px rgba(76, 29, 149, .85); }
+.pcard-live:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.pcard-live .ic { width: .95em; height: .95em; }
 .lang { display: inline-flex; align-items: center; gap: .35rem; }
 .lang i { width: 10px; height: 10px; border-radius: 50%; background: var(--lc, #8f99b7); display: inline-block; }
 .lang-python { --lc: #3572a5; } .lang-html { --lc: #e34c26; } .lang-javascript { --lc: #f1e05a; }
@@ -766,6 +785,10 @@ textarea.field { min-height: 120px; resize: vertical; }
 .repo-cell summary { margin-top: .3rem; font-size: .78rem; font-weight: 700; color: var(--accent); cursor: pointer; }
 .repo-cell details p { max-width: 52ch; margin: .4rem 0 0; font-size: .82rem; color: var(--tx-2); }
 .mini-select { padding: .38rem .55rem; border-radius: 10px; border: 1px solid var(--line-2); background: var(--glass-2); color: var(--tx); font: inherit; font-weight: 650; }
+.live-cell { display: grid; grid-template-columns: minmax(170px, 1fr) auto; align-items: center; gap: .35rem .5rem; min-width: 230px; }
+.live-cell input[type="url"] { box-sizing: border-box; min-width: 0; width: 100%; padding: .38rem .55rem; border-radius: 10px; border: 1px solid var(--line-2); background: var(--glass-2); color: var(--tx); font: inherit; font-size: .82rem; }
+.live-cell small { grid-column: 1 / -1; color: var(--tx-3); font-size: .74rem; }
+.live-cell small.is-on { color: var(--ok); }
 .badge-src { display: inline-flex; align-items: center; gap: .3rem; padding: .22rem .6rem; border-radius: 999px; font-size: .74rem; font-weight: 700; white-space: nowrap; background: var(--chip-bg); }
 .badge-src.ai { color: var(--accent); } .badge-src.manual { color: var(--ok); } .badge-src.pending { color: var(--warn); }
 .row-actions { display: flex; justify-content: flex-end; gap: .35rem; }

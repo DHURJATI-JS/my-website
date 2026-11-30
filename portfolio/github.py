@@ -86,6 +86,7 @@ def _details(repo: dict) -> dict[str, Any]:
         "full_name": repo["full_name"],
         "html_url": repo["html_url"],
         "homepage": safe_url(repo.get("homepage")),
+        "has_pages": bool(repo.get("has_pages")),  # a GitHub Pages site -> a Live preview link
         "description": (repo.get("description") or "").strip(),
         "language": repo.get("language") or "",
         "topics": list(repo.get("topics") or [])[:12],

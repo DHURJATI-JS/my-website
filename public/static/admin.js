@@ -142,6 +142,47 @@
     return btn;
   }
 
+  /* Live preview: the link box is filled in by every sync from the GitHub repo (About -> Website,
+     GitHub Pages or a "live demo" link in its README); a link typed here replaces it, an empty box goes
+     back to the repo's own link, and the switch turns the button on the site on or off. */
+  const LIVE_FROM = {
+    manual: 'Your link', github: 'From GitHub (About → Website)', pages: 'From GitHub Pages', readme: 'Found in the README',
+  };
+  function liveCell(repo) {
+    const input = h('input', {
+      type: 'url', inputmode: 'url', maxlength: '500', spellcheck: 'false', placeholder: 'https://…',
+      value: repo.live_url || '', 'aria-label': 'Live preview link for ' + repo.name,
+    });
+    const on = h('input', {
+      type: 'checkbox', checked: !!repo.live_enabled, disabled: !repo.live_url,
+      'aria-label': 'Show the Live preview button for ' + repo.name,
+    });
+    const note = h('small', {
+      class: repo.live_enabled ? 'is-on' : '',
+      text: repo.live_url ? `${LIVE_FROM[repo.live_source] || ''}${repo.live_enabled ? ' · button on' : ' · button off'}` : 'No link yet',
+    });
+    let saving = false;
+    async function save(enabled) {
+      if (saving) return;
+      saving = true;
+      input.disabled = true; on.disabled = true;
+      try {
+        const data = await api('/admin/api/live-preview', { method: 'POST', body: { name: repo.name, url: input.value.trim(), enabled } });
+        updateRow(data.repo);
+        const r = data.repo;
+        toast(r.live_enabled ? `${repo.name}: Live preview on` : (r.live_url ? `${repo.name}: Live preview off` : `${repo.name}: no Live preview link`));
+      } catch (e) {
+        toast(e.message, 'err');
+        input.disabled = false; on.disabled = !repo.live_url; on.checked = !!repo.live_enabled;
+      } finally { saving = false; }
+    }
+    // a new link turns the button on; clearing the box goes back to the repository's own link
+    input.addEventListener('change', () => save(true));
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); input.blur(); } });
+    on.addEventListener('change', () => save(on.checked));
+    return h('div', { class: 'live-cell' }, input, h('label', { class: 'switch', title: 'Show the Live preview button' }, on, h('span')), note);
+  }
+
   function rowFor(repo) {
     const flags = [];
     if (repo.fork) flags.push('fork');
@@ -180,6 +221,7 @@
       h('td', {}, toggle(repo, 'featured')),
       h('td', {}, toggle(repo, 'hidden')),
       h('td', {}, readmeStar(repo)),
+      h('td', {}, liveCell(repo)),
       h('td', {}, h('div', { class: 'row-actions' }, run, reset, gh)));
   }
 
@@ -200,7 +242,7 @@
   let rendered = 0; // rows of state.repos currently in the table (always the first ones)
   const moreLeft = h('b');
   const moreBtn = h('button', { class: 'btn-glass btn-sm', type: 'button' }, h('span', { text: 'Show more' }), moreLeft);
-  const moreRow = h('tr', { class: 'rows-more' }, h('td', { colspan: '7' }, moreBtn));
+  const moreRow = h('tr', { class: 'rows-more' }, h('td', { colspan: '8' }, moreBtn));
   const rowsIO = 'IntersectionObserver' in window
     ? new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) appendRows(ROW_BATCH); },
       { rootMargin: '0px 0px 300px 0px' })
@@ -225,7 +267,7 @@
     rendered = 0;
     rows.replaceChildren();
     if (state.repos.length) appendRows(keep);
-    else rows.append(h('tr', {}, h('td', { colspan: '7', text: 'No repositories yet — click “Sync now”.' })));
+    else rows.append(h('tr', {}, h('td', { colspan: '8', text: 'No repositories yet — click “Sync now”.' })));
     renderCounts();
     renderReadmeStatus();
   }

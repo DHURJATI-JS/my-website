@@ -6,12 +6,14 @@
   <button type="button" class="pcard-banner" data-open="{{ r.name }}" tabindex="-1" aria-hidden="true">
     <img src="{{ r.banner }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="320">
   </button>
+  {# on the picture's corner, so "AI summary" / "Curated" / "Awaiting" never changes the tag row below #}
+  <span class="ai-chip ai-{{ r.status }} pcard-status"{% if r.model %} title="{{ r.model }}"{% endif %}>{{ icon('magic' if r.status == 'ai' else ('check' if r.status == 'manual' else 'clock')) }}{{ status_label }}</span>
   {% endif %}
   <div class="pcard-top">
     <span class="cat-chip"><i class="dot dot-{{ r.category }}"></i>{{ (cats[r.category] or cats.other).label }}</span>
     {% if r.research %}<span class="research-chip">{{ icon('check-circle') }}{{ t('research_chip') }}</span>{% endif %}
     {% if r.featured %}<span class="feat-chip">{{ icon('thumbtack') }}{{ t('featured') }}</span>{% endif %}
-    <span class="ai-chip ai-{{ r.status }}"{% if r.model %} title="{{ r.model }}"{% endif %}>{{ icon('magic' if r.status == 'ai' else ('check' if r.status == 'manual' else 'clock')) }}{{ status_label }}</span>
+    {% if not r.banner %}<span class="ai-chip ai-{{ r.status }}"{% if r.model %} title="{{ r.model }}"{% endif %}>{{ icon('magic' if r.status == 'ai' else ('check' if r.status == 'manual' else 'clock')) }}{{ status_label }}</span>{% endif %}
   </div>
   <h3 class="pcard-title"><button type="button" class="pcard-open" data-open="{{ r.name }}">{{ r.title }}</button></h3>
   <p class="pcard-repo">{{ icon('github') }}<span>{{ r.name }}</span></p>
@@ -29,5 +31,8 @@
     {% if r.issue_count %}<span title="{{ t('open_issues') }}">{{ icon('dot-circle') }}{{ r.issue_count }}</span>{% endif %}
     {% if r.updated_at %}<time class="rel" datetime="{{ r.updated_at }}">{{ r.updated_at[:10] }}</time>{% endif %}
   </div>
-  <span class="pcard-cta" aria-hidden="true">{{ t('view_details') }}{{ icon('arrow-right') }}</span>
+  <div class="pcard-foot">
+    <span class="pcard-cta" aria-hidden="true">{{ t('view_details') }}{{ icon('arrow-right') }}</span>
+    {% if r.live_url %}<a class="pcard-live" href="{{ r.live_url }}" target="_blank" rel="noopener noreferrer">{{ icon('external-link') }}<span>{{ t('live_preview') }}</span></a>{% endif %}
+  </div>
 </article>
