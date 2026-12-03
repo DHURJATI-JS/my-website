@@ -139,8 +139,8 @@
       </div>
       <p class="hint">A greeting slides down on the site with an effect (snow, diyas, fireworks…). Dates are checked once a day
         against Google Calendar's public holiday calendars. The visitor's <b>site language</b> picks the country — English,
-        Hindi and Marathi → India · Spanish → Spain &amp; Mexico · French → France · German → Germany · Japanese → Japan ·
-        Russian → Russia. If that country has nothing on, or its calendar can't be loaded, India's festival is shown.</p>
+        Hindi and Marathi → India · Urdu → Pakistan · Spanish → Spain &amp; Mexico · French → France · German → Germany ·
+        Japanese → Japan · Chinese → China · Russian → Russia. If that country has nothing on, or its calendar can't be loaded, India's festival is shown.</p>
       <div class="occ-status" id="occStatus" aria-live="polite"></div>
 
       <div class="row g-4 mt-1">
@@ -282,6 +282,7 @@
             <label class="check"><input type="checkbox" name="show_age"{% if p.show_age %} checked{% endif %}> Show age</label>
             <label class="check"><input type="checkbox" name="show_stats"{% if p.show_stats %} checked{% endif %}> Show GitHub stats</label>
             <label class="check"><input type="checkbox" name="show_activity"{% if p.show_activity %} checked{% endif %}> Show activity feed</label>
+            <label class="check"><input type="checkbox" name="show_followers"{% if p.show_followers %} checked{% endif %}> Show GitHub followers</label>
           </div>
         </div>
         <div class="d-flex flex-wrap gap-3 mt-3">

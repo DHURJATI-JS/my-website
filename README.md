@@ -5,7 +5,7 @@ An AI reads every repository's README, groups the project as **Social impact** o
 and writes a polished summary. Visitors open any project in an MDBootstrap modal (AI overview + the full README).
 You can also move a project to **Other** by hand, and show **research-grade projects** with their validators at the top.
 
-FastAPI · Jinja2 · MDBootstrap 9 (CDN) · Icons8 (3D icons + Line Awesome) · 8 languages · dark/light theme
+FastAPI · Jinja2 · MDBootstrap 9 (CDN) · Icons8 (3D icons + Line Awesome) · 10 languages (incl. Urdu, right to left) · dark/light theme
 
 ---
 
@@ -64,7 +64,7 @@ tech stack, audience). Once saved, a repo's group is **permanent**.
 | Security | Networks blocked after 3 wrong passwords, with **Unblock**. |
 | Backup | **Read-only.** *Full backup* scripts (Windows `.cmd`, Mac/Linux `.sh`) mirror-clone every repository — all branches, tags and history — into `GitHub-Backup` in your user folder, and update it on later runs (private repos via GitHub CLI's sign-in; the scripts contain no tokens). Or download a ZIP of every branch of every public repository straight from github.com. Nothing is stored and nothing on GitHub is changed. |
 | Research-grade section | An ON/OFF switch (**OFF** by default) plus one card per research project: pick a public repo, add its validators (type, name, organisation, optional proof link), and how, where and when it was used. See below. |
-| Profile | Name, headline, biography, age or birth date (age auto-updates), location, education, skills, links… |
+| Profile | Name, headline, biography, age or birth date (age auto-updates), location, education, skills, links… plus on/off switches for your age, GitHub stats, activity and **GitHub followers** (off = the followers tile is gone from the site). |
 | Data | Download the JSON. |
 
 ### Research-grade projects
@@ -87,8 +87,9 @@ tech stack, audience). Once saved, a repo's group is **permanent**.
   demand with **Refresh dates · next 5 years** (stores this year + 5). If Google can't be reached, the last good
   copy is kept; before the first check, built-in dates are used.
 * **Whose festivals:** the visitor's site language picks the country — English, Hindi, Marathi → India ·
-  Spanish → Spain & Mexico · French → France · German → Germany · Japanese → Japan · Russian → Russia. If that
-  country has nothing on, or its calendar failed to load, **India** is used.
+  Urdu → Pakistan · Spanish → Spain & Mexico · French → France · German → Germany · Japanese → Japan ·
+  Chinese → China · Russian → Russia. If that country has nothing on, or its calendar failed to load,
+  **India** is used.
 * In `/admin` → *Festivals & occasions*: automatic / always show one (until a date) / off; per festival: on/off,
   your greeting, your image (https link), the effect; **your own occasions** (birthday, launch day…; one-off or
   every year) for everyone; and **Preview on site** (`/?occasion=<key>`, only works while you are signed in).
@@ -164,18 +165,19 @@ Start Docker Desktop first.
   links removed) and rendered under the strict CSP. MDB is loaded with Subresource Integrity hashes.
 
 ## Navbar extras
-* **Live AI badge** — “● AI online / offline” next to the theme button. The server pings the gateway
-  (then the Docker failsafe) via `/api/ai-status`, caches the answer for 45 s and never exposes internal
-  IPs/URLs. The browser refreshes it every minute while the tab is visible.
+* **Live AI badge** — “● AI online / offline” next to the theme button, **only while you are signed in as
+  admin** (visitors see no badge, and `/api/ai-status` answers them 404). The server pings the gateway
+  (then the Docker failsafe), caches the answer for 45 s and never exposes internal IPs/URLs. The browser
+  refreshes it every minute while the tab is visible.
 * **Login** button — becomes **Dashboard** while you are signed in.
 * **Language failsafe** — in any language other than English an always-visible **EN** button switches back to
   English, and the language menu shows every language's English name too.
 
 ## Public JSON API
 `/api/projects` (also `readme_featured`: the ★ README pick — `null` = never picked, `""` = none) ·
-`/api/projects/{name}` (incl. README HTML; both take `?lang=hi|mr|es|fr|de|ja|ru` for the
+`/api/projects/{name}` (incl. README HTML; both take `?lang=hi|mr|ur|es|fr|de|ja|zh|ru` for the
 AI-translated text) · `/api/research` (research-grade projects; empty while
-switched off) · `/api/profile` · `/api/profile-readme` · `/api/ai-status` · `/healthz`
+switched off) · `/api/profile` · `/api/profile-readme` · `/api/ai-status` (signed in only) · `/healthz`
 
 ## Project layout
 ```
@@ -223,7 +225,10 @@ be opened). The script finds `gateway-keys.json` in `..\AI Server\`; set `AI_GAT
 elsewhere. Check without uploading anything: `python scripts\publish_endpoint.py --check`.
 
 ## Customising
-* **Languages:** English, हिन्दी, मराठी, Español, Français, Deutsch, 日本語, Русский — edit/add in `portfolio/i18n.py`.
+* **Languages:** English, हिन्दी, मराठी, اردو (Urdu, right to left), Español, Français, Deutsch, 日本語, 中文 (Chinese),
+  Русский — edit in `portfolio/i18n.py`. To add one, follow the checklist at the top of that file (UI strings,
+  AI translation name in `ai.py`, festival country in `occasions.py`, the admin festival list in `admin.js`;
+  right-to-left scripts also go in `RTL_LANGS`).
 * **Icons:** add a Line Awesome name to `scripts/build_icons.py` and re-run it; 3D icons come from
   `img.icons8.com/3d-fluency`. Icons8 attribution is in the footer — keep it (free-licence requirement).
 * **Look & feel:** colour tokens at the top of `public/static/app.css` (dark and light themes).

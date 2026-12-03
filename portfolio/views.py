@@ -346,14 +346,18 @@ def home(doc: dict[str, Any], lang: str = "en") -> dict[str, Any]:
         "page": "home",
         "cards": cards,
         "groups": groups,
-        "counts": {**by_key, "all": len(cards),
-                   "stars": sum(c["stars"] for c in cards), "followers": user.get("followers") or 0},
+        # followers: hidden everywhere on the site while "Show GitHub followers" is off in /admin
+        "counts": {**by_key, "all": len(cards), "stars": sum(c["stars"] for c in cards),
+                   "followers": (user.get("followers") or 0) if profile.get("show_followers", True) else None},
         "custom_categories": categories.custom(doc),
         "followers_url": f"https://github.com/{settings.github_username}?tab=followers",
         "research": research_cards(),
         "research_by_name": {x["name"]: x for x in research_cards()},
         "profile": profile,
         "headline": profile_tr.get("headline") or profile.get("headline", ""),
+        # translated text follows the page; your English original keeps its own direction (Urdu)
+        "headline_tr": bool(profile_tr.get("headline")),
+        "bio_tr": bool(profile_tr.get("bio")),
         "bio_paragraphs": [p.strip() for p in re.split(r"\n\s*\n", bio) if p.strip()],
         "age": compute_age(profile) if profile.get("show_age", True) else None,
         "skills": profile.get("skills") or [],
@@ -378,6 +382,7 @@ def issues_view(doc: dict[str, Any], state: str, repo: str, lang: str = "en") ->
     for issue in issues:
         card = visible[issue["repo"].lower()]
         group = groups.setdefault(card["name"], {"repo": card["name"], "title": card["title"],
+                                                 "translated": bool(card.get("translated")),
                                                  "url": card["html_url"], "issues": []})
         group["issues"].append({**issue, "tid": f"{slug(issue['repo'])}-{issue['number']}"})
     return {"page": "issues", "groups": list(groups.values()), "counts": counts, "repos": repos,

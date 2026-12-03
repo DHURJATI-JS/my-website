@@ -2,9 +2,11 @@
    the README tab is fetched from /api/projects/<name> only when opened. #}
 {% set status_label = t('ai_summary') if r.status == 'ai' else (t('curated') if r.status == 'manual' else t('ai_pending')) %}
 {% set rx = research_by_name.get(r.name) if research_by_name is defined and research_by_name else none %}
-<template id="tpl-{{ r.slug }}" data-name="{{ r.name }}" data-title="{{ r.title }}" data-url="{{ r.html_url }}" data-home="{{ r.live_url }}">
+{# untranslated AI text is the English original: dir="auto" / bidi() keep it readable on the Urdu (right-to-left) site #}
+{% set ad = '' if r.translated else ' dir="auto"'|safe %}
+<template id="tpl-{{ r.slug }}" data-name="{{ r.name }}" data-title="{{ r.title }}"{% if r.translated %} data-tr="1"{% endif %} data-url="{{ r.html_url }}" data-home="{{ r.live_url }}">
   {% if r.banner %}<img class="m-banner" src="{{ r.banner }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="1280" height="640">{% endif %}
-  <p class="m-summary">{{ r.summary or r.description or t('no_description') }}</p>
+  <p class="m-summary"{{ ad }}>{{ r.summary or r.description or t('no_description') }}</p>
   <div class="m-chips">
     <span class="cat-chip"><i class="dot dot-{{ r.category }}"></i>{{ (cats[r.category] or cats.other).label }}</span>
     {% if r.translated %}<span class="tr-chip" title="{{ t('ai_translated') }}">{{ icon('language') }}{{ t('ai_translated') }}</span>{% endif %}
@@ -25,9 +27,9 @@
         <li class="validator">
           <span class="v-tick" aria-hidden="true">{{ icon('check') }}</span>
           <div class="v-body">
-            <b class="v-name">{{ v.name }}</b>
+            <b class="v-name">{{ bidi(v.name) }}</b>
             <span class="v-kind">{{ t('vk_' ~ v.kind) }}</span>
-            {% if v.organisation %}<span class="v-org">{{ v.organisation }}</span>{% endif %}
+            {% if v.organisation %}<span class="v-org">{{ bidi(v.organisation) }}</span>{% endif %}
             {% if v.link %}<a class="v-link" href="{{ v.link }}" target="_blank" rel="noopener nofollow">{{ t('research_proof') }}{{ icon('external-link') }}</a>{% endif %}
           </div>
         </li>
@@ -35,8 +37,8 @@
       </ul>
       {% if rx.usage or rx.where or rx.when %}
       <dl class="rcard-facts">
-        {% if rx.usage %}<div class="rf rf-wide"><dt>{{ icon('users') }}{{ t('research_how') }}</dt><dd class="rf-text">{{ rx.usage }}</dd></div>{% endif %}
-        {% if rx.where %}<div class="rf"><dt>{{ icon('map-marker') }}{{ t('research_where') }}</dt><dd>{{ rx.where }}</dd></div>{% endif %}
+        {% if rx.usage %}<div class="rf rf-wide"><dt>{{ icon('users') }}{{ t('research_how') }}</dt><dd class="rf-text" dir="auto">{{ rx.usage }}</dd></div>{% endif %}
+        {% if rx.where %}<div class="rf"><dt>{{ icon('map-marker') }}{{ t('research_where') }}</dt><dd>{{ bidi(rx.where) }}</dd></div>{% endif %}
         {% if rx.when %}<div class="rf"><dt>{{ icon('clock') }}{{ t('research_when') }}</dt><dd><time class="date" datetime="{{ rx.when }}">{{ rx.when }}</time></dd></div>{% endif %}
       </dl>
       {% endif %}
@@ -45,18 +47,18 @@
     <div class="row g-3">
       <div class="col-lg-7 d-flex flex-column gap-3">
         {% if r.problem %}
-        <section class="m-card"><h4>{{ icon('lightbulb') }}{{ t('problem') }}</h4><p>{{ r.problem }}</p></section>
+        <section class="m-card"><h4>{{ icon('lightbulb') }}{{ t('problem') }}</h4><p{{ ad }}>{{ r.problem }}</p></section>
         {% endif %}
         {% if r.key_points %}
         <section class="m-card">
           <h4>{{ icon('list') }}{{ t('key_points') }}</h4>
-          <ul class="checks">{% for p in r.key_points %}<li>{{ icon('check') }}<span>{{ p }}</span></li>{% endfor %}</ul>
+          <ul class="checks">{% for p in r.key_points %}<li>{{ icon('check') }}<span{{ ad }}>{{ p }}</span></li>{% endfor %}</ul>
         </section>
         {% endif %}
         {% if r.reason or r.confidence is not none %}
         <section class="m-card">
           <h4>{{ icon('brain') }}{{ t('why_group') }}</h4>
-          {% if r.reason %}<p>{{ r.reason }}</p>{% endif %}
+          {% if r.reason %}<p{{ ad }}>{{ r.reason }}</p>{% endif %}
           {% if r.confidence is not none %}
           <div class="meter">
             <span class="meter-label">{{ t('confidence') }}</span>
@@ -67,18 +69,18 @@
         </section>
         {% endif %}
         {% if not (r.problem or r.key_points or r.reason) %}
-        <section class="m-card"><h4>{{ icon('info') }}{{ t('details') }}</h4><p>{{ r.description or t('no_description') }}</p></section>
+        <section class="m-card"><h4>{{ icon('info') }}{{ t('details') }}</h4><p dir="auto">{{ r.description or t('no_description') }}</p></section>
         {% endif %}
       </div>
       <div class="col-lg-5 d-flex flex-column gap-3">
         <section class="m-card">
           <h4>{{ icon('info') }}{{ t('details') }}</h4>
           <dl class="facts">
-            {% if r.language %}<div><dt>{{ t('language_label') }}</dt><dd><span class="lang lang-{{ r.lang_slug }}"><i></i>{{ r.language }}</span></dd></div>{% endif %}
+            {% if r.language %}<div><dt>{{ t('language_label') }}</dt><dd><span class="lang lang-{{ r.lang_slug }}"><i></i>{{ bidi(r.language) }}</span></dd></div>{% endif %}
             <div><dt>{{ t('stars') }}</dt><dd>{{ icon('star') }}{{ r.stars }}</dd></div>
             <div><dt>{{ t('forks') }}</dt><dd>{{ icon('code-branch') }}{{ r.forks }}</dd></div>
             <div><dt>{{ t('open_issues') }}</dt><dd><a href="{{ link('/issues?state=all&repo=' ~ r.name|urlencode) }}">{{ icon('dot-circle') }}{{ r.issue_count }}</a></dd></div>
-            {% if r.license %}<div><dt>{{ t('license') }}</dt><dd>{{ r.license }}</dd></div>{% endif %}
+            {% if r.license %}<div><dt>{{ t('license') }}</dt><dd>{{ bidi(r.license) }}</dd></div>{% endif %}
             {% if r.created_at %}<div><dt>{{ t('created') }}</dt><dd><time class="date" datetime="{{ r.created_at }}">{{ r.created_at[:10] }}</time></dd></div>{% endif %}
             {% if r.updated_at %}<div><dt>{{ t('updated') }}</dt><dd><time class="rel" datetime="{{ r.updated_at }}">{{ r.updated_at[:10] }}</time></dd></div>{% endif %}
           </dl>
@@ -87,7 +89,7 @@
         <section class="m-card"><h4>{{ icon('code') }}{{ t('tech_stack') }}</h4><ul class="tech">{% for x in r.tech %}<li>{{ x }}</li>{% endfor %}</ul></section>
         {% endif %}
         {% if r.audience %}
-        <section class="m-card"><h4>{{ icon('users') }}{{ t('audience') }}</h4><p>{{ r.audience }}</p></section>
+        <section class="m-card"><h4>{{ icon('users') }}{{ t('audience') }}</h4><p{{ ad }}>{{ r.audience }}</p></section>
         {% endif %}
         {% if r.topics %}
         <section class="m-card"><h4>{{ icon('tag') }}{{ t('topics') }}</h4><ul class="tags">{% for x in r.topics %}<li>{{ x }}</li>{% endfor %}</ul></section>
@@ -96,7 +98,7 @@
     </div>
   </div>
   <div class="m-panel" data-panel="readme" role="tabpanel" hidden>
-    <div class="markdown-body" data-readme="{{ r.name }}"><div class="readme-loading"><span class="spinner"></span>{{ t('loading_readme') }}</div></div>
+    <div class="markdown-body" dir="auto" data-readme="{{ r.name }}"><div class="readme-loading"><span class="spinner"></span>{{ t('loading_readme') }}</div></div>
   </div>
   <aside class="m-disclaimer">{{ icon('shield') }}<p><strong>{{ t('disclaimer_title') }}.</strong> {{ t('disclaimer_short') }} <a href="{{ link('/disclaimer') }}">{{ t('disclaimer_read') }}</a></p></aside>
 </template>

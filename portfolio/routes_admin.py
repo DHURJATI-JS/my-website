@@ -259,6 +259,7 @@ class ProfileBody(BaseModel):
     show_age: bool = True
     show_stats: bool = True
     show_activity: bool = True
+    show_followers: bool = True
 
 
 ValidatorKind = Literal[tuple(research.VALIDATOR_KINDS)]  # type: ignore[valid-type]

@@ -58,6 +58,7 @@ def default_profile() -> dict[str, Any]:
         "show_age": True,
         "show_stats": True,
         "show_activity": True,
+        "show_followers": True,
     }
 
 

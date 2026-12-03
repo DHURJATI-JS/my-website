@@ -1,6 +1,8 @@
 {% set occasion = occasion if page != 'admin' else none %}
+{# Urdu is written right to left; /admin stays left to right (its controls are in English) #}
+{% set rtl = text_dir == 'rtl' and page != 'admin' %}
 <!doctype html>
-<html lang="{{ lang }}" data-mdb-theme="dark">
+<html lang="{{ lang }}" dir="{{ 'rtl' if rtl else 'ltr' }}" data-mdb-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -24,7 +26,14 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://img.icons8.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap">
+  {% if lang == 'ur' %}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400..700&display=swap">
+  {% endif %}
+  {% if rtl %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdb-ui-kit@{{ mdb_version }}/css/mdb.rtl.min.css" integrity="{{ mdb_css_rtl_sri }}" crossorigin="anonymous">
+  {% else %}
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdb-ui-kit@{{ mdb_version }}/css/mdb.min.css" integrity="{{ mdb_css_sri }}" crossorigin="anonymous">
+  {% endif %}
   <link rel="stylesheet" href="{{ static('app.css') }}">
   {% if occasion %}
   {# festival colours (fixed palette / validated hex) and your background image (https only, quotes and
@@ -48,7 +57,7 @@
   <canvas class="occasion-fx" id="occasionFx" aria-hidden="true"></canvas>
   <div class="occasion-banner" id="occasionBanner" role="status">
     <span class="ob-emoji" aria-hidden="true">{{ occasion.emoji }}</span>
-    <span class="ob-text">{{ occasion.greeting }}</span>
+    <span class="ob-text">{{ bidi(occasion.greeting) }}</span>
     {% if occasion_preview %}<span class="ob-preview" lang="en" title="Only you (signed in) see this preview">Preview</span>{% endif %}
     <button type="button" class="ob-close" id="occasionClose" aria-label="{{ t('occ_close') }}" title="{{ t('occ_close') }}">{{ icon('times') }}</button>
   </div>

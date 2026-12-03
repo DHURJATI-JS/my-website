@@ -13,8 +13,8 @@
       </div>
     </header>
 
-    <article class="legal glass reveal" lang="en">
-      {% if lang != 'en' %}<p class="legal-note" lang="{{ lang }}">{{ icon('language') }}<span>{{ t('disclaimer_lang_note') }}</span></p>{% endif %}
+    <article class="legal glass reveal" lang="en" dir="ltr">
+      {% if lang != 'en' %}<p class="legal-note" lang="{{ lang }}" dir="{{ text_dir }}">{{ icon('language') }}<span>{{ t('disclaimer_lang_note') }}</span></p>{% endif %}
       <p>This website and every project, repository, code sample, README, document, demo, statistic and
         AI-generated summary linked from it (together, the “Projects”) are shared by {{ me.name }} for
         educational and informational purposes only.</p>

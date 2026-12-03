@@ -4,8 +4,8 @@
     <a class="brand" href="{{ link('/') }}">
       <span class="brand-avatar"><img src="{{ me.avatar }}" alt="" width="34" height="34" decoding="async"></span>
       <span class="brand-text">
-        <span class="brand-name">{{ me.name }}</span>
-        <span class="brand-sub">@{{ me.username }}</span>
+        <span class="brand-name" dir="auto">{{ me.name }}</span>
+        <span class="brand-sub"><bdi>@{{ me.username }}</bdi></span>
       </span>
     </a>
 
@@ -16,11 +16,14 @@
          picked (or was given) a language they cannot read. #}
       <a class="lang-escape" href="{{ lang_url('en') }}" hreflang="en" lang="en" title="Switch to English" aria-label="Switch to English">{{ icon('language') }}<span>EN</span></a>
       {% endif %}
+      {% if is_admin %}
+      {# AI status: only you (logged in as admin) see it - visitors get neither the badge nor the status API #}
       <span class="ai-status" id="aiStatus" data-state="checking" role="status" aria-live="polite" title="{{ t('ai_checking') }}">
         <span class="ai-dot" aria-hidden="true"></span>
         <span class="ai-short" aria-hidden="true">{{ t('ai_short') }}</span>
         <span class="ai-label">{{ t('ai_checking') }}</span>
       </span>
+      {% endif %}
       <button class="theme-toggle" type="button" id="themeToggle" aria-label="{{ t('theme_toggle') }}" title="{{ t('theme_toggle') }}">
         {{ icon('sun', 'i-sun') }}{{ icon('moon', 'i-moon') }}
       </button>

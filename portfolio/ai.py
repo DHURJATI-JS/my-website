@@ -358,8 +358,9 @@ def analyze(entry: dict[str, Any]) -> dict[str, Any]:
 
 # ------------------------------------------------------------- translation --
 LANGUAGE_NAMES = {
-    "hi": "Hindi (Devanagari script)", "mr": "Marathi (Devanagari script)", "es": "Spanish",
-    "fr": "French", "de": "German", "ja": "Japanese", "ru": "Russian",
+    "hi": "Hindi (Devanagari script)", "mr": "Marathi (Devanagari script)",
+    "ur": "Urdu (Urdu script, written right to left)", "es": "Spanish",
+    "fr": "French", "de": "German", "ja": "Japanese", "zh": "Simplified Chinese", "ru": "Russian",
 }
 TRANSLATE_FIELDS = ("title", "summary", "problem", "reason", "audience", "key_points", "headline", "bio")
 _LIMITS = {"title": 80, "summary": 900, "problem": 400, "reason": 400, "audience": 200,

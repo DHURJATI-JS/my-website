@@ -15,16 +15,16 @@
     <div class="row align-items-center gy-5">
       <div class="col-lg-7">
         <div class="hero-copy reveal">
-          <span class="status-pill"><span class="pulse-dot" aria-hidden="true"></span>{{ profile.availability or t('available') }}</span>
+          <span class="status-pill"><span class="pulse-dot" aria-hidden="true"></span>{{ bidi(profile.availability) if profile.availability else t('available') }}</span>
           <p class="hero-hi">{{ t('hero_hi') }}</p>
           <h1 class="hero-name"><span class="grad-text">{{ me.name }}</span></h1>
-          <p class="hero-headline">{{ headline or t('hero_headline') }}</p>
+          <p class="hero-headline">{{ bidi(headline, headline_tr) if headline else t('hero_headline') }}</p>
           {% if age or profile.location or profile.education or profile.role %}
           <ul class="hero-facts">
             {% if age %}<li>{{ icon('birthday-cake') }}<span>{{ t('age_years', n=age) }}</span></li>{% endif %}
-            {% if profile.location %}<li>{{ icon('map-marker') }}<span>{{ profile.location }}</span></li>{% endif %}
-            {% if profile.education %}<li>{{ icon('graduation-cap') }}<span>{{ profile.education }}</span></li>{% endif %}
-            {% if profile.role %}<li>{{ icon('briefcase') }}<span>{{ profile.role }}</span></li>{% endif %}
+            {% if profile.location %}<li>{{ icon('map-marker') }}<span dir="auto">{{ profile.location }}</span></li>{% endif %}
+            {% if profile.education %}<li>{{ icon('graduation-cap') }}<span dir="auto">{{ profile.education }}</span></li>{% endif %}
+            {% if profile.role %}<li>{{ icon('briefcase') }}<span dir="auto">{{ profile.role }}</span></li>{% endif %}
           </ul>
           {% endif %}
           <div class="hero-cta">
@@ -63,8 +63,11 @@
 {# ================================================================ KPI ROW #}
 <section class="kpi-band" aria-label="{{ t('nav_stats') }}">
   <div class="container">
-    <div class="kpi-grid">
-      {% for img, label, value, url in [('opened-folder', t('stat_projects'), counts.all, ''), ('handshake', t('stat_social'), counts.social, ''), ('rocket', t('stat_industry'), counts.industry, ''), ('star', t('stat_stars'), counts.stars, ''), ('user-group-man-man', t('stat_followers'), counts.followers, followers_url)] %}
+    {% set kpis = [('opened-folder', t('stat_projects'), counts.all, ''), ('handshake', t('stat_social'), counts.social, ''), ('rocket', t('stat_industry'), counts.industry, ''), ('star', t('stat_stars'), counts.stars, '')] %}
+    {# followers: only while "Show GitHub followers" is on in /admin (counts.followers is None when off) #}
+    {% if counts.followers is not none %}{% set kpis = kpis + [('user-group-man-man', t('stat_followers'), counts.followers, followers_url)] %}{% endif %}
+    <div class="kpi-grid{% if kpis|length == 4 %} kpi-4{% endif %}">
+      {% for img, label, value, url in kpis %}
       {% if url %}<a class="kpi glass reveal kpi-link" href="{{ url }}" target="_blank" rel="noopener me">{% else %}<div class="kpi glass reveal">{% endif %}
         <img src="{{ i8(img) }}" alt="" width="52" height="52" loading="lazy" decoding="async">
         <div><span class="kpi-value" data-count="{{ value }}">{{ value }}</span><span class="kpi-label">{{ label }}</span></div>
@@ -96,9 +99,9 @@
             <span class="research-chip">{{ icon('check-circle') }}{{ t('research_chip') }}</span>
             <span class="cat-chip"><i class="dot dot-{{ x.category }}"></i>{{ (cats[x.category] or cats.other).label }}</span>
           </div>
-          <h3 class="rcard-title">{{ x.title }}</h3>
-          <p class="pcard-repo">{{ icon('github') }}<span>{{ x.name }}</span></p>
-          {% if x.topic %}<p class="rcard-topic">{{ icon('lightbulb') }}<span><b>{{ t('research_topic') }}:</b> {{ x.topic }}</span></p>{% endif %}
+          <h3 class="rcard-title">{{ bidi(x.title) }}</h3>
+          <p class="pcard-repo">{{ icon('github') }}<span dir="ltr">{{ x.name }}</span></p>
+          {% if x.topic %}<p class="rcard-topic">{{ icon('lightbulb') }}<span><b>{{ t('research_topic') }}:</b> {{ bidi(x.topic) }}</span></p>{% endif %}
         </header>
 
         <section class="rcard-validation" aria-label="{{ t('research_validated_by') }}">
@@ -108,9 +111,9 @@
             <li class="validator">
               <span class="v-tick" aria-hidden="true">{{ icon('check') }}</span>
               <div class="v-body">
-                <b class="v-name">{{ v.name }}</b>
+                <b class="v-name">{{ bidi(v.name) }}</b>
                 <span class="v-kind">{{ t('vk_' ~ v.kind) }}</span>
-                {% if v.organisation %}<span class="v-org">{{ v.organisation }}</span>{% endif %}
+                {% if v.organisation %}<span class="v-org">{{ bidi(v.organisation) }}</span>{% endif %}
                 {% if v.link %}<a class="v-link" href="{{ v.link }}" target="_blank" rel="noopener nofollow">{{ t('research_proof') }}{{ icon('external-link') }}</a>{% endif %}
               </div>
             </li>
@@ -120,13 +123,13 @@
 
         {% if x.usage or x.where or x.when %}
         <dl class="rcard-facts">
-          {% if x.usage %}<div class="rf rf-wide"><dt>{{ icon('users') }}{{ t('research_how') }}</dt><dd class="rf-text">{{ x.usage }}</dd></div>{% endif %}
-          {% if x.where %}<div class="rf"><dt>{{ icon('map-marker') }}{{ t('research_where') }}</dt><dd>{{ x.where }}</dd></div>{% endif %}
+          {% if x.usage %}<div class="rf rf-wide"><dt>{{ icon('users') }}{{ t('research_how') }}</dt><dd class="rf-text" dir="auto">{{ x.usage }}</dd></div>{% endif %}
+          {% if x.where %}<div class="rf"><dt>{{ icon('map-marker') }}{{ t('research_where') }}</dt><dd>{{ bidi(x.where) }}</dd></div>{% endif %}
           {% if x.when %}<div class="rf"><dt>{{ icon('clock') }}{{ t('research_when') }}</dt><dd><time class="date" datetime="{{ x.when }}">{{ x.when }}</time></dd></div>{% endif %}
         </dl>
         {% endif %}
 
-        {% if x.summary %}<p class="rcard-summary">{{ x.summary }}</p>{% endif %}
+        {% if x.summary %}<p class="rcard-summary" dir="auto">{{ x.summary }}</p>{% endif %}
 
         <div class="rcard-actions">
           <button type="button" class="btn-glow btn-sm" data-open="{{ x.name }}">{{ icon('layer-group') }}<span>{{ t('view_details') }}</span></button>
@@ -151,7 +154,7 @@
       </header>
       <div class="row g-4">
         {% if bio_paragraphs %}
-        <div class="{{ 'col-lg-7' if skills or interests else 'col-12' }} about-bio">{% for p in bio_paragraphs %}<p>{{ p }}</p>{% endfor %}</div>
+        <div class="{{ 'col-lg-7' if skills or interests else 'col-12' }} about-bio">{% for p in bio_paragraphs %}<p{% if not bio_tr %} dir="auto"{% endif %}>{{ p }}</p>{% endfor %}</div>
         {% endif %}
         {% if skills or interests %}
         <div class="{{ 'col-lg-5' if bio_paragraphs else 'col-12' }}">
@@ -186,7 +189,7 @@
         {% endfor %}
       </div>
       <label class="search-box">{{ icon('search') }}<span class="visually-hidden">{{ t('search') }}</span>
-        <input type="search" id="projectSearch" placeholder="{{ t('search') }}" autocomplete="off" spellcheck="false" maxlength="80">
+        <input type="search" id="projectSearch" dir="auto" placeholder="{{ t('search') }}" autocomplete="off" spellcheck="false" maxlength="80">
       </label>
       <label class="sort-box">{{ icon('sort') }}<span class="visually-hidden">{{ t('sort') }}</span>
         <select id="projectSort">
@@ -292,7 +295,7 @@
         <div class="contact-card c-mail">
           <img src="{{ i8('gmail') }}" alt="" width="56" height="56" loading="lazy" decoding="async">
           <span class="c-label">{{ t('contact_email') }}</span>
-          <a class="c-value stretched" href="mailto:{{ me.email }}">{{ me.email }}</a>
+          <a class="c-value stretched" href="mailto:{{ me.email }}" dir="ltr">{{ me.email }}</a>
           <span class="c-action">{{ t('contact_write') }}{{ icon('arrow-right') }}</span>
           <button class="copy-btn" type="button" data-copy="{{ me.email }}" aria-label="{{ t('copy') }}: {{ me.email }}" title="{{ t('copy') }}">{{ icon('copy') }}</button>
         </div>
@@ -300,7 +303,7 @@
         <div class="contact-card c-wa">
           <img src="{{ i8('whatsapp') }}" alt="" width="56" height="56" loading="lazy" decoding="async">
           <span class="c-label">{{ t('contact_whatsapp') }}</span>
-          <a class="c-value stretched" href="{{ me.wa_link }}" target="_blank" rel="noopener">{{ me.whatsapp }}</a>
+          <a class="c-value stretched" href="{{ me.wa_link }}" target="_blank" rel="noopener" dir="ltr">{{ me.whatsapp }}</a>
           <span class="c-action">{{ t('contact_chat') }}{{ icon('arrow-right') }}</span>
           <button class="copy-btn" type="button" data-copy="{{ me.whatsapp }}" aria-label="{{ t('copy') }}: {{ me.whatsapp }}" title="{{ t('copy') }}">{{ icon('copy') }}</button>
         </div>
@@ -308,7 +311,7 @@
         <div class="contact-card c-gh">
           <img src="{{ i8('github') }}" alt="" width="56" height="56" loading="lazy" decoding="async">
           <span class="c-label">{{ t('contact_github') }}</span>
-          <a class="c-value stretched" href="{{ me.github_url }}" target="_blank" rel="noopener me">@{{ me.username }}</a>
+          <a class="c-value stretched" href="{{ me.github_url }}" target="_blank" rel="noopener me" dir="ltr">@{{ me.username }}</a>
           <span class="c-action">{{ t('contact_follow') }}{{ icon('arrow-right') }}</span>
         </div>
       </div>
@@ -340,7 +343,7 @@
       <div class="modal-header">
         <div class="m-head">
           <h2 class="modal-title" id="repoModalTitle"></h2>
-          <a class="m-repo" id="repoModalRepo" href="#" target="_blank" rel="noopener">{{ icon('github') }}<span></span></a>
+          <a class="m-repo" id="repoModalRepo" href="#" target="_blank" rel="noopener">{{ icon('github') }}<span dir="ltr"></span></a>
         </div>
         <button type="button" class="x-btn" data-mdb-dismiss="modal" aria-label="{{ t('close') }}">{{ icon('times') }}</button>
       </div>
@@ -363,7 +366,7 @@
         <button type="button" class="x-btn" data-mdb-dismiss="modal" aria-label="{{ t('close') }}">{{ icon('times') }}</button>
       </div>
       <div class="modal-body">
-        <div class="markdown-body" id="profileReadme"><div class="readme-loading"><span class="spinner"></span>{{ t('loading_readme') }}</div></div>
+        <div class="markdown-body" id="profileReadme" dir="auto"><div class="readme-loading"><span class="spinner"></span>{{ t('loading_readme') }}</div></div>
       </div>
     </div>
   </div>

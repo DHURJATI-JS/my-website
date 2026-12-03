@@ -8,7 +8,7 @@ from . import ai, jobs, ratelimit as rl, views
 from .config import settings
 from .i18n import LANGS, resolve_lang
 from .ratelimit import limiter
-from .security import tokens_match
+from .security import SESSION_COOKIE, read_session, tokens_match
 from .store import store
 from .web import render
 
@@ -40,7 +40,7 @@ def disclaimer(request: Request):
 @router.get("/api/projects")
 @limiter.limit(rl.API)
 def api_projects(request: Request, lang: str = "en"):
-    """All visible projects. ?lang=hi|mr|es|fr|de|ja|ru returns the AI text translated where available.
+    """All visible projects. ?lang=hi|mr|ur|es|fr|de|ja|zh|ru returns the AI text translated where available.
     readme_featured: the project picked in /admin for the top of the GitHub profile README
     (null = never picked, "" = none); the README's GitHub workflow reads it from here."""
     lang = lang if lang in LANGS else "en"
@@ -104,8 +104,12 @@ def api_profile_readme(request: Request):
 @router.get("/api/ai-status")
 @limiter.limit(rl.API)
 def api_ai_status(request: Request):
-    """Is the AI (gateway or Docker failsafe) online? Powers the navbar badge."""
-    return JSONResponse(ai.public_status(), headers={"Cache-Control": "public, max-age=20, s-maxage=30"})
+    """Is the AI (gateway or Docker failsafe) online? Powers the navbar badge, which only the admin sees.
+
+    Visitors get a plain 404, so the AI's state (and model) is not visible to anyone else."""
+    if read_session(request.cookies.get(SESSION_COOKIE)) is None:
+        raise HTTPException(status_code=404, detail="Not Found")
+    return JSONResponse(ai.public_status(), headers={"Cache-Control": "private, no-store"})
 
 
 @router.get("/api/cron/sync", include_in_schema=False)

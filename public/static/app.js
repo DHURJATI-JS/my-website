@@ -10,6 +10,14 @@
   let I18N = {};
   try { I18N = JSON.parse(($('#i18n') || {}).textContent || '{}'); } catch (e) { I18N = {}; }
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // A title that is not in the page's language (an English repo or issue title on the Urdu site) goes
+  // in a <bdi>, so it keeps its own direction; a translated one (own) simply follows the page.
+  const setTitle = (el, text, own) => {
+    if (own) { el.textContent = text; return; }
+    const b = document.createElement('bdi');
+    b.textContent = text;
+    el.replaceChildren(b);
+  };
 
   /* ---------------------------------------------------------------- theme */
   const themeMeta = $('#themeColor');
@@ -318,7 +326,7 @@
     if (!modal) { if (/^https:\/\//.test(tpl.dataset.url)) window.open(tpl.dataset.url, '_blank', 'noopener'); return; }
     const body = $('#repoModalBody');
     body.replaceChildren(tpl.content.cloneNode(true));
-    $('#repoModalTitle').textContent = tpl.dataset.title;
+    setTitle($('#repoModalTitle'), tpl.dataset.title, tpl.dataset.tr === '1');
     const repoLink = $('#repoModalRepo');
     repoLink.href = tpl.dataset.url;
     $('span', repoLink).textContent = tpl.dataset.name;
@@ -411,7 +419,7 @@
     if (!tpl) return;
     const modal = modalFor($('#issueModal'));
     if (!modal) { if (/^https:\/\//.test(tpl.dataset.url)) window.open(tpl.dataset.url, '_blank', 'noopener'); return; }
-    $('#issueModalTitle').textContent = tpl.dataset.title;
+    setTitle($('#issueModalTitle'), tpl.dataset.title, false);
     $('#issueModalRef').textContent = tpl.dataset.ref;
     $('#issueModalLink').href = tpl.dataset.url;
     const body = $('#issueModalBody');

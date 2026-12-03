@@ -103,7 +103,7 @@ code { font-family: var(--mono); color: inherit; }
 main { position: relative; outline: none; }
 .ic { width: 1.15em; height: 1.15em; fill: currentColor; flex: none; vertical-align: -.2em; }
 .skip-link {
-  position: absolute; left: 1rem; top: -80px; z-index: 3000; padding: .6rem 1rem; border-radius: 12px;
+  position: absolute; inset-inline-start: 1rem; top: -80px; z-index: 3000; padding: .6rem 1rem; border-radius: 12px;
   background: var(--glass-2); color: var(--tx); font-weight: 700; transition: top .3s;
 }
 .skip-link:focus { top: 1rem; }
@@ -176,7 +176,7 @@ main { position: relative; outline: none; }
   .nav-glass { background: color-mix(in srgb, var(--bg) 78%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
   .nav-glass .navbar-collapse { margin-top: .6rem; padding: .6rem; border-radius: 18px; background: var(--glass-2); border: 1px solid var(--line); box-shadow: var(--shadow); }
   .brand { flex: 1 1 0; }
-  .nav-burger { margin-left: .4rem; }
+  .nav-burger { margin-inline-start: .4rem; }
 }
 
 /* nav tools: AI status badge · theme · login */
@@ -372,7 +372,7 @@ main { position: relative; outline: none; }
 .search-box input, .sort-box select { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--tx); font: inherit; font-weight: 650; outline: none; }
 .search-box input::placeholder { color: var(--tx-3); }
 .sort-box select {
-  cursor: pointer; -webkit-appearance: none; appearance: none; padding-right: 1.2rem;
+  cursor: pointer; -webkit-appearance: none; appearance: none; padding-inline-end: 1.2rem;
   background: no-repeat right center / 10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238f99b7' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 .sort-box select option { color: #0b1020; background: #fff; }
@@ -392,7 +392,7 @@ main { position: relative; outline: none; }
 /* --------------------------------------------------------------- cards */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 1.25rem; }
 .cards-more { display: flex; justify-content: center; margin-top: 1.4rem; }
-.cards-more b { margin-left: .45rem; padding: 0 .5rem; border-radius: 999px; background: var(--chip-bg); font-weight: 600; font-size: .85em; }
+.cards-more b { margin-inline-start: .45rem; padding: 0 .5rem; border-radius: 999px; background: var(--chip-bg); font-weight: 600; font-size: .85em; }
 .pcard {
   position: relative; display: flex; flex-direction: column; gap: .7rem; padding: 1.35rem 1.35rem 1.2rem;
   border-radius: var(--radius); background: linear-gradient(160deg, var(--glass-2), var(--glass));
@@ -424,7 +424,7 @@ main { position: relative; outline: none; }
 }
 .cat-chip { color: var(--tx); }
 .ai-chip .ic, .feat-chip .ic { width: .95em; height: .95em; }
-.pcard-top .ai-chip { margin-left: auto; }
+.pcard-top .ai-chip { margin-inline-start: auto; }
 .ai-ai .ic { color: var(--accent); }
 .ai-manual .ic { color: var(--ok); }
 .ai-pending .ic { color: var(--warn); }
@@ -442,12 +442,13 @@ main { position: relative; outline: none; }
 .pcard-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; margin-top: auto; padding-top: .85rem; border-top: 1px dashed var(--line-2); font-size: .82rem; font-weight: 650; color: var(--tx-2); }
 .pcard-meta > * { display: inline-flex; align-items: center; gap: .3rem; }
 .pcard-meta .ic { color: var(--tx-3); }
-.pcard-meta time { margin-left: auto; color: var(--tx-3); }
+.pcard-meta time { margin-inline-start: auto; color: var(--tx-3); }
 .pcard-cta { display: inline-flex; align-items: center; gap: .35rem; font-size: .86rem; font-weight: 700; color: var(--accent); }
 .pcard-cta .ic { transition: transform .35s var(--ease); }
 .pcard:hover .pcard-cta .ic { transform: translateX(5px); }
 /* status badge ("AI summary" / "Curated" / "Awaiting AI review") on the picture's corner: its width
-   never changes the tag row, so every card lines up the same */
+   never changes the tag row, so every card lines up the same. Always the top-right corner (also in
+   Urdu): the picture itself is never mirrored, and that corner is the one the badge is made for. */
 .pcard-status {
   position: absolute; top: .75rem; right: .75rem; z-index: 4; pointer-events: none; color: var(--tx);
   background: color-mix(in srgb, var(--bg) 74%, transparent); border-color: color-mix(in srgb, var(--tx) 16%, transparent);
@@ -483,7 +484,7 @@ main { position: relative; outline: none; }
 .activity-intro > img { width: 72px; height: 72px; margin-bottom: 1rem; animation: float 7s ease-in-out infinite; }
 .timeline { list-style: none; margin: 0; padding: 1.1rem 1.4rem; height: 100%; }
 .tl-item { position: relative; display: flex; gap: .9rem; padding: .7rem 0; }
-.tl-item:not(:last-child)::after { content: ""; position: absolute; left: 17px; top: 48px; bottom: -8px; width: 2px; background: linear-gradient(var(--line-2), transparent); }
+.tl-item:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 17px; top: 48px; bottom: -8px; width: 2px; background: linear-gradient(var(--line-2), transparent); }
 .tl-icon { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 12px; color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); }
 .tl-body { display: flex; flex-direction: column; min-width: 0; padding-top: .15rem; }
 .tl-body a { color: var(--tx); font-weight: 650; text-decoration: none; overflow-wrap: anywhere; }
@@ -507,7 +508,7 @@ main { position: relative; outline: none; }
   transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s;
 }
 .contact-card::before {
-  content: ""; position: absolute; right: -25%; bottom: -55%; width: 75%; aspect-ratio: 1; border-radius: 50%;
+  content: ""; position: absolute; inset-inline-end: -25%; bottom: -55%; width: 75%; aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle, var(--cc), transparent 70%); opacity: .22; transition: opacity .45s, transform .6s var(--ease);
 }
 .c-mail { --cc: #ea4335; } .c-wa { --cc: #25d366; } .c-gh { --cc: #8b5cf6; }
@@ -523,19 +524,19 @@ main { position: relative; outline: none; }
 .c-action .ic { transition: transform .35s var(--ease); }
 .contact-card:hover .c-action .ic { transform: translateX(5px); }
 .copy-btn {
-  position: absolute; top: .9rem; right: .9rem; z-index: 2; width: 38px; height: 38px; display: grid; place-items: center;
+  position: absolute; top: .9rem; inset-inline-end: .9rem; z-index: 2; width: 38px; height: 38px; display: grid; place-items: center;
   border-radius: 11px; border: 1px solid var(--line); background: var(--glass); color: var(--tx-2); transition: color .3s, transform .3s var(--ease);
 }
 .copy-btn:hover { color: var(--tx); transform: scale(1.08); }
 .copy-btn.is-done { color: var(--ok); }
 .copy-btn.is-done::after {
-  content: attr(data-tip); position: absolute; right: 0; bottom: calc(100% + 6px); padding: .25rem .55rem; border-radius: 8px;
+  content: attr(data-tip); position: absolute; inset-inline-end: 0; bottom: calc(100% + 6px); padding: .25rem .55rem; border-radius: 8px;
   font-size: .75rem; font-weight: 700; white-space: nowrap; color: var(--tx); background: var(--glass-2); border: 1px solid var(--line-2); animation: rise .3s var(--ease);
 }
 
 /* ---------------------------------------------------------- disclaimer */
 .disclaimer { position: relative; overflow: hidden; display: flex; align-items: flex-start; gap: 1.2rem; padding: 1.6rem 1.8rem; }
-.disclaimer::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: linear-gradient(#7c3aed, #2563eb, #db2777); }
+.disclaimer::before { content: ""; position: absolute; inset-block: 0; inset-inline: 0 auto; width: 4px; background: linear-gradient(#7c3aed, #2563eb, #db2777); }
 .disclaimer img { width: 60px; height: 60px; flex: none; }
 .disclaimer h2 { margin: 0 0 .45rem; font-size: 1.2rem; font-weight: 800; }
 .disclaimer p { margin: 0 0 .7rem; color: var(--tx-2); line-height: 1.7; }
@@ -577,7 +578,7 @@ main { position: relative; outline: none; }
 .footer-bottom span { display: inline-flex; align-items: center; gap: .35rem; flex-wrap: wrap; }
 .footer-bottom a { color: var(--tx-2); }
 .to-top {
-  position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 1040; width: 52px; height: 52px; border: 0; border-radius: 50%;
+  position: fixed; inset-inline-end: 1.2rem; bottom: 1.2rem; z-index: 1040; width: 52px; height: 52px; border: 0; border-radius: 50%;
   display: grid; place-items: center; color: var(--tx); background: var(--glass-2); box-shadow: var(--shadow);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   opacity: 0; transform: translateY(20px) scale(.9); pointer-events: none; transition: opacity .4s, transform .4s var(--ease);
@@ -635,7 +636,7 @@ a.m-repo:hover { color: var(--accent); }
 .facts div { display: flex; justify-content: space-between; gap: 1rem; padding: .42rem 0; border-bottom: 1px dashed var(--line); }
 .facts div:last-child { border-bottom: 0; }
 .facts dt { font-weight: 650; color: var(--tx-2); }
-.facts dd { display: inline-flex; align-items: center; gap: .3rem; margin: 0; font-weight: 700; text-align: right; }
+.facts dd { display: inline-flex; align-items: center; gap: .3rem; margin: 0; font-weight: 700; text-align: end; }
 .facts dd a { display: inline-flex; align-items: center; gap: .3rem; text-decoration: none; }
 .meter { display: flex; align-items: center; gap: .7rem; margin-top: .9rem; }
 .meter-label { font-size: .82rem; font-weight: 700; color: var(--tx-2); }
@@ -661,7 +662,7 @@ a.m-repo:hover { color: var(--accent); }
 .markdown-body h3 { font-size: 1.12rem; }
 .markdown-body h4, .markdown-body h5, .markdown-body h6 { font-size: 1rem; }
 .markdown-body p, .markdown-body ul, .markdown-body ol, .markdown-body blockquote, .markdown-body table, .markdown-body pre, .markdown-body details, .markdown-body dl { margin: 0 0 1rem; }
-.markdown-body ul, .markdown-body ol { padding-left: 1.6em; }
+.markdown-body ul, .markdown-body ol { padding-inline-start: 1.6em; }
 .markdown-body li + li { margin-top: .25em; }
 .markdown-body img { max-width: 100%; height: auto; vertical-align: middle; border-radius: 6px; }
 .markdown-body [align="center"] { text-align: center; }
@@ -669,17 +670,17 @@ a.m-repo:hover { color: var(--accent); }
 .markdown-body code, .markdown-body tt, .markdown-body kbd { font-family: var(--mono); font-size: .86em; padding: .15em .4em; border-radius: 6px; background: var(--code-bg); border: 1px solid var(--line); }
 .markdown-body pre { padding: 1rem 1.1rem; border-radius: 14px; background: var(--code-bg); border: 1px solid var(--line); overflow: auto; font-size: .85rem; line-height: 1.55; }
 .markdown-body pre code { padding: 0; border: 0; background: none; font-size: inherit; }
-.markdown-body blockquote { padding: .2rem 1rem; color: var(--tx-2); border-left: 4px solid color-mix(in srgb, var(--accent) 60%, transparent); }
+.markdown-body blockquote { padding: .2rem 1rem; color: var(--tx-2); border-inline-start: 4px solid color-mix(in srgb, var(--accent) 60%, transparent); }
 .markdown-body table { display: block; width: max-content; max-width: 100%; overflow: auto; border-collapse: collapse; }
 .markdown-body th, .markdown-body td { padding: .45rem .8rem; border: 1px solid var(--line-2); }
 .markdown-body th { font-weight: 700; background: var(--chip-bg); }
 .markdown-body hr { height: 1px; margin: 1.6rem 0; border: 0; opacity: 1; background: var(--line-2); }
 .markdown-body details { padding: .6rem .9rem; border-radius: 12px; background: var(--chip-bg); border: 1px solid var(--line); }
 .markdown-body summary { cursor: pointer; font-weight: 700; }
-.markdown-body .contains-task-list { list-style: none; padding-left: .3em; }
-.markdown-body .task-list-item input { margin-right: .45em; }
+.markdown-body .contains-task-list { list-style: none; padding-inline-start: .3em; }
+.markdown-body .task-list-item input { margin-inline-end: .45em; }
 .markdown-body video { max-width: 100%; border-radius: 12px; }
-.markdown-alert { margin-bottom: 1rem; padding: .7rem 1rem; border-left: 4px solid var(--al); border-radius: 0 12px 12px 0; background: color-mix(in srgb, var(--al) 9%, transparent); }
+.markdown-alert { margin-bottom: 1rem; padding: .7rem 1rem; border-inline-start: 4px solid var(--al); border-start-start-radius: 0; border-end-start-radius: 0; border-start-end-radius: 12px; border-end-end-radius: 12px; background: color-mix(in srgb, var(--al) 9%, transparent); }
 .markdown-alert-title { margin-bottom: .3rem !important; font-weight: 800; color: var(--al); }
 .markdown-alert-note { --al: #2f81f7; } .markdown-alert-tip { --al: #2da44e; } .markdown-alert-important { --al: #8957e5; }
 .markdown-alert-warning { --al: #bf8700; } .markdown-alert-caution { --al: #cf222e; }
@@ -882,7 +883,7 @@ textarea.field { min-height: 120px; resize: vertical; }
   border: 1px solid color-mix(in srgb, var(--verified) 38%, var(--line));
   box-shadow: var(--shadow), 0 0 0 1px color-mix(in srgb, var(--verified) 10%, transparent);
 }
-.rcard::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: linear-gradient(var(--verified), #2563eb, #7c3aed); }
+.rcard::before { content: ""; position: absolute; inset-block: 0; inset-inline: 0 auto; width: 5px; background: linear-gradient(var(--verified), #2563eb, #7c3aed); }
 .rcard-glow {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(640px circle at 100% 0%, color-mix(in srgb, var(--verified) 14%, transparent), transparent 60%);
@@ -969,6 +970,9 @@ textarea.field { min-height: 120px; resize: vertical; }
 .kpi-link:hover, .kpi-link:focus-visible { color: inherit; }
 @media (max-width: 1199.98px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 991.98px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpi-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+/* four tiles (followers switched off in /admin): 4 across, then 2 x 2 */
+.kpi-grid.kpi-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1199.98px) { .kpi-grid.kpi-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .pcard-banner {
   display: block; margin: -1.35rem -1.35rem .25rem; padding: 0; border: 0; background: var(--line); cursor: pointer;
   aspect-ratio: 2 / 1; overflow: hidden; border-bottom: 1px solid var(--line);
@@ -988,7 +992,7 @@ textarea.field { min-height: 120px; resize: vertical; }
 }
 .lang-escape .ic { width: 17px; height: 17px; }
 .lang-escape:hover, .lang-escape:focus-visible { color: var(--tx); transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(109, 40, 217, .7); }
-.lang-menu .lang-en { margin-left: .35rem; font-size: .76em; opacity: .65; }
+.lang-menu .lang-en { margin-inline-start: .35rem; font-size: .76em; opacity: .65; }
 .login-note { margin: .2rem 0 0; font-size: .8rem; color: var(--tx-3); text-align: center; }
 
 /* ===================================================== festival themes */
@@ -1019,7 +1023,7 @@ textarea.field { min-height: 120px; resize: vertical; }
 .ob-text { font-weight: 750; font-size: clamp(.92rem, 2.2vw, 1.08rem); line-height: 1.3; }
 .ob-preview { padding: .15rem .5rem; border-radius: 999px; font-size: .72rem; font-weight: 700; color: #fff; background: #7c3aed; white-space: nowrap; }
 .ob-close {
-  flex: none; display: grid; place-items: center; width: 34px; height: 34px; margin-left: .2rem; border-radius: 50%;
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px; margin-inline-start: .2rem; border-radius: 50%;
   border: 1px solid var(--line-2); background: var(--glass); color: var(--tx); cursor: pointer; transition: transform .3s var(--ease);
 }
 .ob-close:hover, .ob-close:focus-visible { transform: rotate(90deg); }
@@ -1070,3 +1074,36 @@ textarea.field { min-height: 120px; resize: vertical; }
 .branch-links { display: flex; flex-wrap: wrap; gap: .3rem; }
 .branch-pill { padding: .15rem .55rem; border-radius: 999px; font-size: .78rem; font-family: var(--mono); border: 1px solid var(--line-2); background: var(--chip-bg); color: var(--tx-2); text-decoration: none; }
 a.branch-pill:hover { color: var(--tx); border-color: var(--accent); }
+
+/* ===================================================== Urdu (right to left) and Chinese
+   With dir="rtl" (Urdu) the layout mirrors itself: flex and grid follow the page direction and
+   the side-specific rules above use logical properties (inline-start / inline-end). What is left
+   here only makes sense one way round: arrows, the scroll bar's growth, the active-language
+   marker and the sort arrow. Nothing in this block applies to left-to-right pages. */
+[dir="rtl"] .scroll-progress span { transform-origin: 100% 50%; }
+[dir="rtl"] .lang-menu .dropdown-item.active { box-shadow: inset -3px 0 0 #7c3aed; }
+[dir="rtl"] .sort-box select { background-position: left center; }
+[dir="rtl"] .footer-links a::after { transform-origin: right; }
+[dir="rtl"] .pcard-cta .ic, [dir="rtl"] .c-action .ic, [dir="rtl"] .link-arrow .ic { transform: scaleX(-1); }
+[dir="rtl"] .pcard:hover .pcard-cta .ic, [dir="rtl"] .contact-card:hover .c-action .ic { transform: scaleX(-1) translateX(5px); }
+[dir="rtl"] .link-arrow:hover .ic { transform: scaleX(-1) translateX(4px); }
+/* spacing between letters pulls joined Urdu letters apart, so it is off on right-to-left pages */
+html[dir="rtl"] body * { letter-spacing: normal !important; }
+
+/* chips holding names such as "C++" or "Node.js" keep their own direction inside Urdu text
+   (left-to-right pages are unchanged: the text inside is left to right already) */
+.tech li, .tags li { unicode-bidi: plaintext; }
+/* README / issue code is always left to right, whatever the page direction */
+.markdown-body pre, .markdown-body code, .markdown-body kbd { direction: ltr; unicode-bidi: isolate; }
+.markdown-body pre { text-align: left; }
+
+/* Plus Jakarta Sans has no Chinese or Urdu letters. For Chinese, list Simplified Chinese fonts
+   before the Japanese ones in --font (same characters, different shapes); Urdu uses the Noto
+   Naskh Arabic web font that base.html loads for it. Latin text keeps Plus Jakarta Sans. */
+:root:lang(zh) {
+  --font: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC",
+    "Noto Sans CJK SC", "Source Han Sans SC", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+:root:lang(ur) {
+  --font: "Plus Jakarta Sans", "Noto Naskh Arabic", "Segoe UI", Tahoma, system-ui, -apple-system, Roboto, "Noto Sans", sans-serif;
+}

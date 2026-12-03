@@ -558,7 +558,7 @@
     const body = {};
     new FormData(form).forEach((value, key) => { body[key] = typeof value === 'string' ? value.trim() : value; });
     ['skills', 'interests'].forEach((k) => { body[k] = (body[k] || '').split(',').map((s) => s.trim()).filter(Boolean); });
-    ['show_age', 'show_stats', 'show_activity'].forEach((k) => { body[k] = form.elements[k].checked; });
+    ['show_age', 'show_stats', 'show_activity', 'show_followers'].forEach((k) => { body[k] = form.elements[k].checked; });
     const msg = $('#profileMsg');
     msg.className = 'form-msg';
     msg.textContent = 'Saving…';
@@ -707,8 +707,10 @@
     $('#occHome').checked = !!st.home_fallback;
     $('#occForcedRow').hidden = st.mode !== 'forced';
     // now showing per language
-    const LANGS = { en: 'English', hi: 'Hindi', mr: 'Marathi', es: 'Spanish', fr: 'French', de: 'German', ja: 'Japanese', ru: 'Russian' };
-    $('#occNow').replaceChildren(...Object.keys(LANGS).filter((l) => l in (o.now_showing || {})).map((lang) => [lang, o.now_showing[lang]]).map(([lang, name]) => h('li', {},
+    // (same order as LANGS in portfolio/i18n.py; a language missing here is still listed, at the end, by its code)
+    const LANGS = { en: 'English', hi: 'Hindi', mr: 'Marathi', ur: 'Urdu', es: 'Spanish', fr: 'French', de: 'German', ja: 'Japanese', zh: 'Chinese', ru: 'Russian' };
+    const nowLangs = [...Object.keys(LANGS), ...Object.keys(o.now_showing || {}).filter((l) => !(l in LANGS))];
+    $('#occNow').replaceChildren(...nowLangs.filter((l) => l in (o.now_showing || {})).map((lang) => [lang, o.now_showing[lang]]).map(([lang, name]) => h('li', {},
       h('b', { text: LANGS[lang] || lang }), h('small', { text: ` (${(o.regions[lang] || []).join(', ')})` }), ' → ',
       h('span', { class: name ? '' : 'muted', text: name || 'nothing today' }))));
     // festival picker

@@ -39,7 +39,7 @@
     {% for g in groups %}
     <div class="issue-group glass reveal">
       <div class="issue-group-head">
-        <h2><a href="{{ g.url }}/issues" target="_blank" rel="noopener">{{ icon('github') }}<span>{{ g.title }}</span></a></h2>
+        <h2><a href="{{ g.url }}/issues" target="_blank" rel="noopener">{{ icon('github') }}<span>{{ bidi(g.title, g.translated) }}</span></a></h2>
         <span class="group-count">{{ g.issues|length }}</span>
       </div>
       <ul class="issue-list">
@@ -47,13 +47,13 @@
         <li class="issue-row">
           <span class="issue-state is-{{ i.state }}" title="{{ t('issues_' ~ i.state) }}">{{ icon('dot-circle' if i.state == 'open' else 'check-circle') }}</span>
           <div class="issue-main">
-            <button type="button" class="issue-open" data-issue="{{ i.tid }}">{{ i.title }}</button>
+            <button type="button" class="issue-open" data-issue="{{ i.tid }}">{{ bidi(i.title) }}</button>
             <div class="issue-meta">
               <span>#{{ i.number }}</span>
               <span>{{ t('issues_opened_by', user=i.user) }}</span>
               {% if i.created_at %}<time class="rel" datetime="{{ i.created_at }}">{{ i.created_at[:10] }}</time>{% endif %}
               {% if i.comments %}<span>{{ icon('comment') }}{{ i.comments }}</span>{% endif %}
-              {% for l in i.labels %}<span class="gh-label"{% if l.color %} data-color="{{ l.color }}"{% endif %}>{{ l.name }}</span>{% endfor %}
+              {% for l in i.labels %}<span class="gh-label" dir="auto"{% if l.color %} data-color="{{ l.color }}"{% endif %}>{{ l.name }}</span>{% endfor %}
             </div>
           </div>
         </li>
@@ -62,9 +62,9 @@
             <span class="cat-chip"><span class="issue-state-inline is-{{ i.state }}">{{ icon('dot-circle' if i.state == 'open' else 'check-circle') }}</span>{{ t('issues_' ~ i.state) }}</span>
             <span class="feat-chip">{{ t('issues_opened_by', user=i.user) }}</span>
             {% if i.created_at %}<span class="feat-chip">{{ icon('clock') }}<time class="rel" datetime="{{ i.created_at }}">{{ i.created_at[:10] }}</time></span>{% endif %}
-            {% for l in i.labels %}<span class="gh-label"{% if l.color %} data-color="{{ l.color }}"{% endif %}>{{ l.name }}</span>{% endfor %}
+            {% for l in i.labels %}<span class="gh-label" dir="auto"{% if l.color %} data-color="{{ l.color }}"{% endif %}>{{ l.name }}</span>{% endfor %}
           </div>
-          <div class="markdown-body">{% if i.body_html %}{{ i.body_html|safe }}{% else %}<p class="readme-empty">—</p>{% endif %}</div>
+          <div class="markdown-body" dir="auto">{% if i.body_html %}{{ i.body_html|safe }}{% else %}<p class="readme-empty">—</p>{% endif %}</div>
         </template>
         {% endfor %}
       </ul>
@@ -87,7 +87,7 @@
       <div class="modal-header">
         <div class="m-head">
           <h2 class="modal-title" id="issueModalTitle"></h2>
-          <span class="m-repo" id="issueModalRef"></span>
+          <span class="m-repo" id="issueModalRef" dir="ltr"></span>
         </div>
         <button type="button" class="x-btn" data-mdb-dismiss="modal" aria-label="{{ t('close') }}">{{ icon('times') }}</button>
       </div>
